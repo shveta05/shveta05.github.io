@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shveta Sirsat — AI/ML Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1a2e;
+      --soft:      #2d2d4e;
+      --accent:    #7c6fcd;
+      --accent2:   #b8adf5;
+      --light:     #f5f4fb;
+      --mid:       #e8e5f8;
+      --white:     #ffffff;
+      --muted:     #6b6880;
+      --border:    #d8d4f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 5%;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 600;
+      color: var(--ink); letter-spacing: 0.03em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 5% 4rem;
+      background: linear-gradient(135deg, var(--light) 0%, var(--mid) 60%, #dcd6f7 100%);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -120px; right: -120px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,111,205,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 760px; }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.2rem;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--ink); letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+    .hero-name em {
+      font-style: italic; font-weight: 300;
+      color: var(--accent);
+    }
+    .hero-tagline {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 520px; margin: 1.4rem 0 2.4rem;
+      font-weight: 300; line-height: 1.7;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.8rem;
+      border-radius: 3px; font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.05em; text-decoration: none;
+      transition: all 0.22s;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--white);
+      border: 1.5px solid var(--accent);
+    }
+    .btn-primary:hover { background: var(--soft); border-color: var(--soft); }
+    .btn-outline {
+      background: transparent; color: var(--accent);
+      border: 1.5px solid var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent); color: var(--white); }
+
+    /* ── SECTION SHELL ── */
+    section { padding: 5.5rem 5%; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 400; color: var(--ink);
+      margin-bottom: 3rem; line-height: 1.2;
+    }
+    hr.divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 0 5%;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .about-text p {
+      color: var(--muted); line-height: 1.85;
+      margin-bottom: 1.2rem; font-weight: 300; font-size: 1.02rem;
+    }
+    .about-meta { display: flex; flex-direction: column; gap: 1.2rem; }
+    .meta-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .meta-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--mid); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .meta-key { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .meta-val { font-size: 0.95rem; color: var(--ink); font-weight: 400; }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--light); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .skill-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1.6rem;
+      transition: box-shadow 0.22s, transform 0.22s;
+    }
+    .skill-card:hover { box-shadow: 0 8px 30px rgba(124,111,205,0.12); transform: translateY(-3px); }
+    .skill-cat {
+      font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .skill-tag {
+      background: var(--mid); color: var(--soft);
+      border-radius: 2px; padding: 0.28rem 0.65rem;
+      font-size: 0.8rem; font-weight: 400;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--white); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+    .project-card {
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 2rem; position: relative; overflow: hidden;
+      transition: box-shadow 0.22s, transform 0.22s;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+    .project-card:hover { box-shadow: 0 10px 40px rgba(124,111,205,0.13); transform: translateY(-4px); }
+    .project-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 300;
+      color: var(--mid); line-height: 1; margin-bottom: 0.8rem;
+    }
+    .project-title {
+      font-size: 1.05rem; font-weight: 500;
+      color: var(--ink); margin-bottom: 0.8rem;
+    }
+    .project-desc {
+      font-size: 0.88rem; color: var(--muted);
+      line-height: 1.7; margin-bottom: 1.2rem; font-weight: 300;
+    }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .stack-tag {
+      background: var(--light); color: var(--accent);
+      border: 1px solid var(--border); border-radius: 2px;
+      padding: 0.22rem 0.55rem; font-size: 0.75rem;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--light); }
+    .exp-entry {
+      display: grid; grid-template-columns: 160px 1fr;
+      gap: 2.5rem; padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .exp-entry:last-child { border-bottom: none; }
+    .exp-date { font-size: 0.8rem; color: var(--muted); padding-top: 0.2rem; font-weight: 300; }
+    .exp-role { font-size: 1rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+    .exp-org { font-size: 0.88rem; color: var(--accent); margin-bottom: 0.7rem; }
+    .exp-bullets { padding-left: 1rem; }
+    .exp-bullets li { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.4rem; font-weight: 300; line-height: 1.65; }
+
+    /* ── ACHIEVEMENTS ── */
+    #achievements { background: var(--white); }
+    .ach-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .ach-item {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid var(--border); border-radius: 4px;
+      background: var(--light);
+    }
+    .ach-icon { font-size: 1.4rem; }
+    .ach-text { font-size: 0.95rem; color: var(--ink); font-weight: 400; }
+
+    /* ── EDUCATION ── */
+    #education { background: var(--light); }
+    .edu-entry {
+      display: grid; grid-template-columns: 160px 1fr;
+      gap: 2.5rem; padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .edu-entry:last-child { border-bottom: none; }
+    .edu-date { font-size: 0.8rem; color: var(--muted); padding-top: 0.2rem; }
+    .edu-degree { font-size: 1rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+    .edu-school { font-size: 0.88rem; color: var(--accent); margin-bottom: 0.3rem; }
+    .edu-cgpa { font-size: 0.82rem; color: var(--muted); }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--ink);
+      text-align: center; padding: 6rem 5%;
+    }
+    #contact .section-label { color: var(--accent2); }
+    #contact .section-title { color: var(--white); margin-bottom: 1rem; }
+    .contact-sub {
+      color: rgba(255,255,255,0.5); font-size: 0.95rem;
+      font-weight: 300; margin-bottom: 2.5rem;
+    }
+    .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.6rem;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 3px;
+      color: var(--white); text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 0.05em;
+      transition: all 0.22s;
+    }
+    .contact-link:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 1.5rem 5%;
+      background: #12122a; color: rgba(255,255,255,0.3);
+      font-size: 0.78rem; letter-spacing: 0.05em;
+    }
+
+    /* ── SCROLL FADE-IN ── */
+    .fade-in { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 700px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .exp-entry, .edu-entry { grid-template-columns: 1fr; gap: 0.5rem; }
+      nav { padding: 1rem 4%; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Shveta Sirsat</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">AI / ML Engineer · Pune, India</p>
+    <h1 class="hero-name">Shveta<br><em>Sirsat</em></h1>
+    <p class="hero-tagline">
+      M.Tech candidate in AI &amp; ML with a passion for generative models, deep learning, and building intelligent systems that solve real problems.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Who I Am</p>
+  <h2 class="section-title">About Me</h2>
+  <div class="about-grid fade-in">
+    <div class="about-text">
+      <p>I'm a postgraduate student specialising in Artificial Intelligence and Machine Learning at COEP Technological University, Pune. My work spans generative adversarial networks, classical machine learning, and deploying models as interactive web applications.</p>
+      <p>I believe in building things that are not only technically sound but also interpretable and useful — from GAN-based image reconstruction to spam classifiers with explainable AI. I enjoy working at the intersection of research and real-world impact.</p>
+      <p>Outside of code, I've led coordination roles in placement cells and sports clubs, which has shaped how I collaborate and communicate within teams.</p>
+    </div>
+    <div class="about-meta">
+      <div class="meta-item">
+        <div class="meta-icon">🎓</div>
+        <div>
+          <div class="meta-key">Current Study</div>
+          <div class="meta-val">M.Tech AI &amp; ML — COEP Technological University</div>
+        </div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-icon">📍</div>
+        <div>
+          <div class="meta-key">Location</div>
+          <div class="meta-val">Pune, Maharashtra, India</div>
+        </div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-icon">💡</div>
+        <div>
+          <div class="meta-key">Focus Areas</div>
+          <div class="meta-val">GANs · Deep Learning · Explainable AI</div>
+        </div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-icon">📬</div>
+        <div>
+          <div class="meta-key">Email</div>
+          <div class="meta-val">shvetasirsat2000@gmail.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">What I Know</p>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid fade-in">
+    <div class="skill-card">
+      <div class="skill-cat">Programming</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">C</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Libraries &amp; Frameworks</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PyTorch</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag">NumPy</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">Matplotlib</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">AI / ML</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Machine Learning</span>
+        <span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">GANs</span>
+        <span class="skill-tag">Data Preprocessing</span>
+        <span class="skill-tag">Data Visualization</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Tools &amp; Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Kaggle</span>
+        <span class="skill-tag">Google Colab</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Core CS</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Data Structures</span>
+        <span class="skill-tag">OOP</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">Operating Systems</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag">Windows</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">What I've Built</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="projects-grid fade-in">
+    <div class="project-card">
+      <div class="project-num">01</div>
+      <div class="project-title">GAN-Based Image Denoising</div>
+      <p class="project-desc">A Generative Adversarial Network for image denoising using a residual U-Net generator and PatchGAN discriminator. Implemented adversarial and reconstruction loss functions; evaluated with PSNR metrics on the CelebA dataset.</p>
+      <div class="project-stack">
+        <span class="stack-tag">PyTorch</span>
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">NumPy</span>
+        <span class="stack-tag">Matplotlib</span>
+        <span class="stack-tag">CelebA</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">02</div>
+      <div class="project-title">SMS Spam Detection</div>
+      <p class="project-desc">A TF-IDF + Logistic Regression spam classifier with feature engineering achieving 98–99% accuracy. Deployed via Streamlit with LIME explanations for model interpretability.</p>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Scikit-learn</span>
+        <span class="stack-tag">Streamlit</span>
+        <span class="stack-tag">LIME</span>
+        <span class="stack-tag">NumPy</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-num">03</div>
+      <div class="project-title">GAN Architectures for Image Generation</div>
+      <p class="project-desc">Implemented and compared Vanilla GAN, DCGAN, and Conditional GAN architectures in PyTorch. Trained on Kaggle GPUs and visualised generated outputs across all three architectures.</p>
+      <div class="project-stack">
+        <span class="stack-tag">PyTorch</span>
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Streamlit</span>
+        <span class="stack-tag">NumPy</span>
+        <span class="stack-tag">Matplotlib</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Where I've Worked</p>
+  <h2 class="section-title">Experience</h2>
+  <div class="fade-in">
+    <div class="exp-entry">
+      <div class="exp-date">Sep 2024 – Apr 2025</div>
+      <div>
+        <div class="exp-role">Visiting Faculty — MS Office</div>
+        <div class="exp-org">Suryadatta Group of Institutes, Pune</div>
+        <ul class="exp-bullets">
+          <li>Delivered lectures on MS Word, Excel, and PowerPoint to undergraduate students.</li>
+          <li>Designed practical exercises to improve productivity tool proficiency across the batch.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div class="exp-date">Aug 2022 – May 2023</div>
+      <div>
+        <div class="exp-role">Student Coordinator</div>
+        <div class="exp-org">Training and Placement Cell, SGGSIET, Nanded</div>
+        <ul class="exp-bullets">
+          <li>Coordinated placement activities and bridged communication between students and recruiters.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div class="exp-date">Aug 2021 – May 2022</div>
+      <div>
+        <div class="exp-role">Volunteer</div>
+        <div class="exp-org">Zenith Sports Club, SGGSIET</div>
+        <ul class="exp-bullets">
+          <li>Volunteered in organising and managing sports events at the institute level.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-entry">
+      <div class="exp-date">Aug 2021 – May 2022</div>
+      <div>
+        <div class="exp-role">Class Representative</div>
+        <div class="exp-org">SGGSIET, Nanded</div>
+        <ul class="exp-bullets">
+          <li>Represented and coordinated academic concerns of classmates with faculty and administration.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic Background</p>
+  <h2 class="section-title">Education</h2>
+  <div class="fade-in">
+    <div class="edu-entry">
+      <div class="edu-date">Aug 2025 – Jul 2027</div>
+      <div>
+        <div class="edu-degree">M.Tech in Artificial Intelligence and Machine Learning</div>
+        <div class="edu-school">COEP Technological University, Pune</div>
+        <div class="edu-cgpa">CGPA: 6.8</div>
+      </div>
+    </div>
+    <div class="edu-entry">
+      <div class="edu-date">Feb 2021 – May 2024</div>
+      <div>
+        <div class="edu-degree">B.Tech in Information Technology</div>
+        <div class="edu-school">Shri Guru Gobind Singhji Institute of Engineering and Technology, Nanded</div>
+        <div class="edu-cgpa">CGPA: 7.39</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">Recognition</p>
+  <h2 class="section-title">Achievements</h2>
+  <div class="ach-list fade-in">
+    <div class="ach-item">
+      <div class="ach-icon">🏅</div>
+      <div class="ach-text">MMF Scholarship Program Scholar — awarded for academic merit and dedication to engineering education.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Let's Connect</p>
+  <h2 class="section-title">Get in Touch</h2>
+  <p class="contact-sub">Open to research collaborations, internships, and interesting ML opportunities.</p>
+  <div class="contact-links">
+    <a href="mailto:shvetasirsat2000@gmail.com" class="contact-link">
+      ✉️ shvetasirsat2000@gmail.com
+    </a>
+    <a href="https://www.linkedin.com/in/shveta-sirsat-b2220a214/" target="_blank" class="contact-link">
+      💼 LinkedIn
+    </a>
+    <a href="https://github.com/shveta05" target="_blank" class="contact-link">
+      🐙 GitHub
+    </a>
+    <a href="tel:+919689042333" class="contact-link">
+      📞 +91-9689042333
+    </a>
+  </div>
+</section>
+
+<footer>© 2026 Shveta Sirsat · Built with intention</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
